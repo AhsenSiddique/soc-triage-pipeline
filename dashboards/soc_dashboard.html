@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOC Triage Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f8fafc; color: #1e293b; }
+  header { background: #0f172a; color: white; padding: 18px 32px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+  header p { font-size: 12px; color: #94a3b8; }
+  .dot { width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;margin-right:6px;animation:pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .kpi { background: white; border-radius: 10px; padding: 20px 24px; border-left: 4px solid; box-shadow: 0 1px 3px rgba(0,0,0,.07); }
+  .kpi .num { font-size: 36px; font-weight: 800; line-height: 1; }
+  .kpi .label { font-size: 12px; color: #64748b; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .charts-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.07); }
+  .card h3 { font-size: 13px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; }
+  .table-card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.07); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { background: #f1f5f9; padding: 10px 12px; text-align: left; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; position: sticky; top: 0; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:hover td { background: #fafafa; }
+  .sources { margin-bottom: 12px; }
+  footer { text-align: center; padding: 20px; font-size: 11px; color: #94a3b8; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1><span class="dot"></span>SOC Triage Pipeline — Alert Dashboard</h1>
+    <p>AI-assisted IOC enrichment · MITRE ATT&amp;CK mapping · Automated severity classification</p>
+  </div>
+  <div style="text-align:right">
+    <div style="font-size:12px;color:#94a3b8">Generated</div>
+    <div style="font-size:13px;color:white;font-weight:600">2026-06-28 09:13 UTC</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- KPIs -->
+  <div class="kpi-row">
+    <div class="kpi" style="border-color:#dc2626">
+      <div class="num" style="color:#dc2626">4</div>
+      <div class="label">Critical Alerts</div>
+    </div>
+    <div class="kpi" style="border-color:#ea580c">
+      <div class="num" style="color:#ea580c">1</div>
+      <div class="label">High Severity</div>
+    </div>
+    <div class="kpi" style="border-color:#7c3aed">
+      <div class="num" style="color:#7c3aed">5</div>
+      <div class="label">Escalated</div>
+    </div>
+    <div class="kpi" style="border-color:#1e40af">
+      <div class="num" style="color:#1e40af">51</div>
+      <div class="label">Avg IOC Score /100</div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-row">
+    <div class="card">
+      <h3>Severity Distribution</h3>
+      <svg width="420" height="180" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(0,0)">
+          <text x="80" y="15" text-anchor="end" font-size="12" fill="#374151">CRITICAL</text>
+          <rect x="90" y="4" width="171.4" height="16" fill="#dc2626" rx="3"/>
+          <text x="267.4" y="16" font-size="12" fill="#374151" font-weight="bold">4</text>
+        </g>
+        <g transform="translate(0,34)">
+          <text x="80" y="15" text-anchor="end" font-size="12" fill="#374151">HIGH</text>
+          <rect x="90" y="4" width="42.9" height="16" fill="#ea580c" rx="3"/>
+          <text x="138.9" y="16" font-size="12" fill="#374151" font-weight="bold">1</text>
+        </g>
+        <g transform="translate(0,68)">
+          <text x="80" y="15" text-anchor="end" font-size="12" fill="#374151">MEDIUM</text>
+          <rect x="90" y="4" width="42.9" height="16" fill="#d97706" rx="3"/>
+          <text x="138.9" y="16" font-size="12" fill="#374151" font-weight="bold">1</text>
+        </g>
+        <g transform="translate(0,102)">
+          <text x="80" y="15" text-anchor="end" font-size="12" fill="#374151">LOW</text>
+          <rect x="90" y="4" width="42.9" height="16" fill="#2563eb" rx="3"/>
+          <text x="138.9" y="16" font-size="12" fill="#374151" font-weight="bold">1</text>
+        </g>
+        <g transform="translate(0,136)">
+          <text x="80" y="15" text-anchor="end" font-size="12" fill="#374151">INFO</text>
+          <rect x="90" y="4" width="0.0" height="16" fill="#6b7280" rx="3"/>
+          <text x="96.0" y="16" font-size="12" fill="#374151" font-weight="bold">0</text>
+        </g></svg>
+    </div>
+    <div class="card">
+      <h3>MITRE ATT&amp;CK Techniques</h3>
+      <svg width="560" height="250" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(0,0)">
+          <text x="60" y="15" text-anchor="end" font-size="11" fill="#1e3a5f" font-weight="bold">T1003</text>
+          <rect x="65" y="4" width="200" height="16" fill="#1e40af" rx="3"/>
+          <text x="270" y="16" font-size="11" fill="#374151">OS Credential Dumping</text>
+        </g>
+        <g transform="translate(0,30)">
+          <text x="60" y="15" text-anchor="end" font-size="11" fill="#1e3a5f" font-weight="bold">T1110</text>
+          <rect x="65" y="4" width="200" height="16" fill="#1e40af" rx="3"/>
+          <text x="270" y="16" font-size="11" fill="#374151">Brute Force</text>
+        </g>
+        <g transform="translate(0,60)">
+          <text x="60" y="15" text-anchor="end" font-size="11" fill="#1e3a5f" font-weight="bold">T1071</text>
+          <rect x="65" y="4" width="200" height="16" fill="#1e40af" rx="3"/>
+          <text x="270" y="16" font-size="11" fill="#374151">App Layer Protocol</text>
+        </g>
+        <g transform="translate(0,90)">
+          <text x="60" y="15" text-anchor="end" font-size="11" fill="#1e3a5f" font-weight="bold">T1095</text>
+          <rect x="65" y="4" width="200" height="16" fill="#1e40af" rx="3"/>
+          <text x="270" y="16" font-size="11" fill="#374151">Non-App Layer Protocol</text>
+        </g>
+        <g transform="translate(0,120)">
+          <text x="60" y="15" text-anchor="end" font-size="11" fill="#1e3a5f" font-weight="bold">T1486</text>
+          <rect x="65" y="4" width="200" height="16" fill="#1e40af" rx="3"/>
+          <text x="270" y="16" font-size="11" fill="#374151">Data Encrypted for Impact</text>
+        </g>
+        <g transform="translate(0,150)">
+          <text x="60" y="15" text-anchor="end" font-size="11" fill="#1e3a5f" font-weight="bold">T1490</text>
+          <rect x="65" y="4" width="200" height="16" fill="#1e40af" rx="3"/>
+          <text x="270" y="16" font-size="11" fill="#374151">Inhibit System Recovery</text>
+        </g>
+        <g transform="translate(0,180)">
+          <text x="60" y="15" text-anchor="end" font-size="11" fill="#1e3a5f" font-weight="bold">T1027</text>
+          <rect x="65" y="4" width="200" height="16" fill="#1e40af" rx="3"/>
+          <text x="270" y="16" font-size="11" fill="#374151">Obfuscated Files</text>
+        </g>
+        <g transform="translate(0,210)">
+          <text x="60" y="15" text-anchor="end" font-size="11" fill="#1e3a5f" font-weight="bold">T1562</text>
+          <rect x="65" y="4" width="200" height="16" fill="#1e40af" rx="3"/>
+          <text x="270" y="16" font-size="11" fill="#374151">Impair Defenses</text>
+        </g></svg>
+    </div>
+    <div class="card">
+      <h3>IOC Score Trend (per alert)</h3>
+      
+    <svg width="380" height="60" xmlns="http://www.w3.org/2000/svg">
+      
+    <rect x="0" y="0" width="380" height="12" fill="#fef2f2" opacity="0.5"/>
+    <rect x="0" y="12" width="380" height="15" fill="#fff7ed" opacity="0.5"/>
+    <rect x="0" y="27" width="380" height="33" fill="#f0f9ff" opacity="0.5"/>
+    
+      <polyline points="0.0,10.6 63.3,39.2 126.7,30.9 190.0,8.0 253.3,34.0 316.7,50.6 380.0,60.0" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="0.0" cy="10.6" r="4" fill="#dc2626"/><circle cx="63.3" cy="39.2" r="4" fill="#dc2626"/><circle cx="126.7" cy="30.9" r="4" fill="#dc2626"/><circle cx="190.0" cy="8.0" r="4" fill="#dc2626"/><circle cx="253.3" cy="34.0" r="4" fill="#ea580c"/><circle cx="316.7" cy="50.6" r="4" fill="#d97706"/><circle cx="380.0" cy="60.0" r="4" fill="#2563eb"/>
+      <text x="2" y="10" font-size="9" fill="#dc2626">CRITICAL</text>
+      <text x="2" y="25" font-size="9" fill="#d97706">MEDIUM</text>
+      <text x="2" y="58" font-size="9" fill="#2563eb">LOW</text>
+    </svg>
+      <div class="sources" style="margin-top:16px">
+        <div style="font-size:11px;color:#64748b;margin-bottom:6px;font-weight:600">ALERT SOURCES</div>
+        <span style="background:#e0e7ff;color:#1e40af;padding:3px 10px;border-radius:12px;font-size:12px;margin:2px">EDR: <b>3</b></span><span style="background:#e0e7ff;color:#1e40af;padding:3px 10px;border-radius:12px;font-size:12px;margin:2px">Firewall: <b>2</b></span><span style="background:#e0e7ff;color:#1e40af;padding:3px 10px;border-radius:12px;font-size:12px;margin:2px">SIEM: <b>2</b></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert table -->
+  <div class="table-card">
+    <h3 style="font-size:13px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px">
+      Alert Triage Results — 7 Alerts Processed
+    </h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Alert ID</th><th>Source</th><th>Host</th><th>User</th>
+          <th>Severity</th><th>IOC Score</th><th>MITRE Techniques</th>
+          <th>Status</th><th>Analyst Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td style="font-family:monospace;font-size:12px">EDR-2024-0001</td>
+          <td>EDR</td>
+          <td>WORKSTATION-07</td>
+          <td>jsmith</td>
+          <td><span style="background:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:bold">CRITICAL</span></td>
+          <td><div style="background:#e5e7eb;border-radius:4px;height:8px;width:80px;display:inline-block;vertical-align:middle"><div style="background:#dc2626;width:95%;height:100%;border-radius:4px"></div></div> <small>95</small></td>
+          <td style="font-size:11px;color:#374151">T1003 - OS Credential Dumping<br>T1110 - Brute Force</td>
+          <td><span style="background:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:11px">ESCALATED</span></td>
+          <td style="font-size:11px;max-width:260px">Malicious IPs detected: 185.220.101.45. Known-bad file hash(es): 5d41402abc4b2a76b9719d911017c592. Suspicious process(es) observed: mimikatz.exe. Composite IOC score: 95/100.</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:12px">FW-2024-0042</td>
+          <td>Firewall</td>
+          <td>WEBSERVER-01</td>
+          <td>—</td>
+          <td><span style="background:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:bold">CRITICAL</span></td>
+          <td><div style="background:#e5e7eb;border-radius:4px;height:8px;width:80px;display:inline-block;vertical-align:middle"><div style="background:#dc2626;width:40%;height:100%;border-radius:4px"></div></div> <small>40</small></td>
+          <td style="font-size:11px;color:#374151">T1071 - App Layer Protocol<br>T1095 - Non-App Layer Protocol</td>
+          <td><span style="background:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:11px">ESCALATED</span></td>
+          <td style="font-size:11px;max-width:260px">Malicious IPs detected: 198.199.80.111. Composite IOC score: 40/100.</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:12px">SIEM-2024-0188</td>
+          <td>SIEM</td>
+          <td>FILESERVER-02</td>
+          <td>admin</td>
+          <td><span style="background:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:bold">CRITICAL</span></td>
+          <td><div style="background:#e5e7eb;border-radius:4px;height:8px;width:80px;display:inline-block;vertical-align:middle"><div style="background:#dc2626;width:56%;height:100%;border-radius:4px"></div></div> <small>56</small></td>
+          <td style="font-size:11px;color:#374151">T1486 - Data Encrypted for Impact<br>T1490 - Inhibit System Recovery</td>
+          <td><span style="background:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:11px">ESCALATED</span></td>
+          <td style="font-size:11px;max-width:260px">Malicious IPs detected: 45.33.32.156. 2 suspicious command pattern(s) matched. Composite IOC score: 56/100.</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:12px">EDR-2024-0055</td>
+          <td>EDR</td>
+          <td>LAPTOP-14</td>
+          <td>bwilliams</td>
+          <td><span style="background:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:bold">CRITICAL</span></td>
+          <td><div style="background:#e5e7eb;border-radius:4px;height:8px;width:80px;display:inline-block;vertical-align:middle"><div style="background:#dc2626;width:100%;height:100%;border-radius:4px"></div></div> <small>100</small></td>
+          <td style="font-size:11px;color:#374151">T1027 - Obfuscated Files<br>T1562 - Impair Defenses</td>
+          <td><span style="background:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:11px">ESCALATED</span></td>
+          <td style="font-size:11px;max-width:260px">Malicious IPs detected: 89.248.167.131. Known-bad file hash(es): d41d8cd98f00b204e9800998ecf8427e. 2 suspicious command pattern(s) matched. Composite IOC score: 100/100.</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:12px">SIEM-2024-0201</td>
+          <td>SIEM</td>
+          <td>DC-01</td>
+          <td>svc_backup</td>
+          <td><span style="background:#ea580c;color:white;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:bold">HIGH</span></td>
+          <td><div style="background:#e5e7eb;border-radius:4px;height:8px;width:80px;display:inline-block;vertical-align:middle"><div style="background:#ea580c;width:50%;height:100%;border-radius:4px"></div></div> <small>50</small></td>
+          <td style="font-size:11px;color:#374151">T1021 - Remote Services<br>T1550 - Use Alternate Auth Material</td>
+          <td><span style="background:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:11px">ESCALATED</span></td>
+          <td style="font-size:11px;max-width:260px">Malicious IPs detected: 45.33.32.156. Suspicious process(es) observed: psexec.exe. Composite IOC score: 50/100.</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:12px">EDR-2024-0099</td>
+          <td>EDR</td>
+          <td>WORKSTATION-11</td>
+          <td>mchen</td>
+          <td><span style="background:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:bold">MEDIUM</span></td>
+          <td><div style="background:#e5e7eb;border-radius:4px;height:8px;width:80px;display:inline-block;vertical-align:middle"><div style="background:#d97706;width:18%;height:100%;border-radius:4px"></div></div> <small>18</small></td>
+          <td style="font-size:11px;color:#374151">T1547 - Boot/Logon Autostart<br>T1053 - Scheduled Task</td>
+          <td><span style="background:#2563eb;color:white;padding:2px 8px;border-radius:12px;font-size:11px">TRIAGED</span></td>
+          <td style="font-size:11px;max-width:260px">Suspicious process(es) observed: wscript.exe. 1 suspicious command pattern(s) matched. Composite IOC score: 18/100.</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:12px">FW-2024-0070</td>
+          <td>Firewall</td>
+          <td>WORKSTATION-22</td>
+          <td>agarcia</td>
+          <td><span style="background:#2563eb;color:white;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:bold">LOW</span></td>
+          <td><div style="background:#e5e7eb;border-radius:4px;height:8px;width:80px;display:inline-block;vertical-align:middle"><div style="background:#2563eb;width:0%;height:100%;border-radius:4px"></div></div> <small>0</small></td>
+          <td style="font-size:11px;color:#374151">T1082 - System Info Discovery<br>T1083 - File & Dir Discovery</td>
+          <td><span style="background:#2563eb;color:white;padding:2px 8px;border-radius:12px;font-size:11px">TRIAGED</span></td>
+          <td style="font-size:11px;max-width:260px">Composite IOC score: 0/100.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+<footer>SOC Triage Pipeline · github.com/AhsenSiddique · Powered by Python</footer>
+</body>
+</html>

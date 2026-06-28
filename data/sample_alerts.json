@@ -1,0 +1,123 @@
+[
+  {
+    "alert_id": "EDR-2024-0001",
+    "source": "EDR",
+    "timestamp": "2024-11-15T02:17:33Z",
+    "host": "WORKSTATION-07",
+    "user": "jsmith",
+    "event_type": "credential_access",
+    "raw_data": {
+      "process_name": "mimikatz.exe",
+      "parent_process": "cmd.exe",
+      "command_line": "mimikatz.exe sekurlsa::logonpasswords",
+      "file_hash_md5": "5d41402abc4b2a76b9719d911017c592",
+      "destination_ip": "185.220.101.45",
+      "alert_name": "Credential Dumping Tool Detected",
+      "pid": 4821,
+      "severity_vendor": "high"
+    }
+  },
+  {
+    "alert_id": "FW-2024-0042",
+    "source": "Firewall",
+    "timestamp": "2024-11-15T03:44:11Z",
+    "host": "WEBSERVER-01",
+    "user": null,
+    "event_type": "command_and_control",
+    "raw_data": {
+      "src_ip": "10.0.1.22",
+      "dst_ip": "198.199.80.111",
+      "dst_port": 4444,
+      "protocol": "TCP",
+      "bytes_out": 128400,
+      "bytes_in": 51200,
+      "alert_name": "Suspicious Outbound Connection on Non-Standard Port",
+      "geo_country": "RU",
+      "duration_seconds": 3600
+    }
+  },
+  {
+    "alert_id": "SIEM-2024-0188",
+    "source": "SIEM",
+    "timestamp": "2024-11-15T04:02:55Z",
+    "host": "FILESERVER-02",
+    "user": "admin",
+    "event_type": "impact",
+    "raw_data": {
+      "command_line": "vssadmin delete shadows /all /quiet && bcdedit /set bootstatuspolicy ignoreallfailures",
+      "process_name": "cmd.exe",
+      "parent_process": "explorer.exe",
+      "alert_name": "Shadow Copy Deletion Detected",
+      "files_encrypted_count": 847,
+      "extension_changes": ".locked",
+      "destination_ip": "45.33.32.156"
+    }
+  },
+  {
+    "alert_id": "EDR-2024-0055",
+    "source": "EDR",
+    "timestamp": "2024-11-15T09:11:02Z",
+    "host": "LAPTOP-14",
+    "user": "bwilliams",
+    "event_type": "defense_evasion",
+    "raw_data": {
+      "process_name": "powershell.exe",
+      "command_line": "powershell -ExecutionPolicy Bypass -enc JABzAD0ATgBlAHcA...",
+      "parent_process": "outlook.exe",
+      "alert_name": "PowerShell Base64 Encoded Command",
+      "file_hash_md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "destination_ip": "89.248.167.131"
+    }
+  },
+  {
+    "alert_id": "SIEM-2024-0201",
+    "source": "SIEM",
+    "timestamp": "2024-11-15T10:30:00Z",
+    "host": "DC-01",
+    "user": "svc_backup",
+    "event_type": "lateral_movement",
+    "raw_data": {
+      "alert_name": "Suspicious SMB Lateral Movement",
+      "src_ip": "10.0.1.55",
+      "dst_hosts": ["WORKSTATION-03", "WORKSTATION-07", "FILESERVER-02"],
+      "logon_type": 3,
+      "auth_package": "NTLM",
+      "process": "psexec.exe",
+      "destination_ip": "45.33.32.156",
+      "event_id": 4624
+    }
+  },
+  {
+    "alert_id": "EDR-2024-0099",
+    "source": "EDR",
+    "timestamp": "2024-11-15T14:22:18Z",
+    "host": "WORKSTATION-11",
+    "user": "mchen",
+    "event_type": "persistence",
+    "raw_data": {
+      "alert_name": "Scheduled Task Created for Persistence",
+      "command_line": "schtasks /create /tn WindowsUpdate /tr C:\\Users\\mchen\\AppData\\Roaming\\update.exe /sc onlogon",
+      "process_name": "schtasks.exe",
+      "parent_process": "wscript.exe",
+      "registry_key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "alert_confidence": 78
+    }
+  },
+  {
+    "alert_id": "FW-2024-0070",
+    "source": "Firewall",
+    "timestamp": "2024-11-15T16:05:44Z",
+    "host": "WORKSTATION-22",
+    "user": "agarcia",
+    "event_type": "discovery",
+    "raw_data": {
+      "alert_name": "Internal Network Scan Detected",
+      "src_ip": "10.0.2.88",
+      "dst_port_range": "1-1024",
+      "scan_type": "SYN",
+      "packets_per_second": 320,
+      "distinct_hosts_scanned": 47,
+      "alert_confidence": 55
+    }
+  }
+]

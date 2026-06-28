@@ -1,0 +1,365 @@
+[
+  {
+    "alert_id": "EDR-2024-0001",
+    "source": "EDR",
+    "timestamp": "2024-11-15T02:17:33Z",
+    "host": "WORKSTATION-07",
+    "user": "jsmith",
+    "event_type": "credential_access",
+    "severity": "CRITICAL",
+    "status": "ESCALATED",
+    "ioc_score": 95,
+    "mitre_techniques": [
+      "T1003 - OS Credential Dumping",
+      "T1110 - Brute Force"
+    ],
+    "mitre_tactics": [
+      "TA0006 - Credential Access"
+    ],
+    "enrichments": {
+      "ip_intel": {
+        "185.220.101.45": {
+          "status": "MALICIOUS",
+          "reputation": "TOR exit node",
+          "confidence": 90
+        }
+      },
+      "hash_intel": {
+        "5d41402abc4b2a76b9719d911017c592": {
+          "status": "MALICIOUS",
+          "family": "Mimikatz variant",
+          "confidence": 98
+        }
+      },
+      "iocs": {
+        "ips": [
+          "185.220.101.45"
+        ],
+        "hashes": [
+          "5d41402abc4b2a76b9719d911017c592"
+        ],
+        "domains": [],
+        "processes": [
+          "mimikatz.exe"
+        ],
+        "commands": []
+      }
+    },
+    "analyst_notes": "Malicious IPs detected: 185.220.101.45. Known-bad file hash(es): 5d41402abc4b2a76b9719d911017c592. Suspicious process(es) observed: mimikatz.exe. Composite IOC score: 95/100.",
+    "recommended_action": "IMMEDIATE: Isolate host, engage IR team, preserve forensic artifacts, notify stakeholders.",
+    "raw_data": {
+      "process_name": "mimikatz.exe",
+      "parent_process": "cmd.exe",
+      "command_line": "mimikatz.exe sekurlsa::logonpasswords",
+      "file_hash_md5": "5d41402abc4b2a76b9719d911017c592",
+      "destination_ip": "185.220.101.45",
+      "alert_name": "Credential Dumping Tool Detected",
+      "pid": 4821,
+      "severity_vendor": "high"
+    },
+    "processed_at": "2026-06-28T09:13:05.200940+00:00"
+  },
+  {
+    "alert_id": "FW-2024-0042",
+    "source": "Firewall",
+    "timestamp": "2024-11-15T03:44:11Z",
+    "host": "WEBSERVER-01",
+    "user": null,
+    "event_type": "command_and_control",
+    "severity": "CRITICAL",
+    "status": "ESCALATED",
+    "ioc_score": 40,
+    "mitre_techniques": [
+      "T1071 - App Layer Protocol",
+      "T1095 - Non-App Layer Protocol"
+    ],
+    "mitre_tactics": [
+      "TA0011 - Command and Control"
+    ],
+    "enrichments": {
+      "ip_intel": {
+        "198.199.80.111": {
+          "status": "MALICIOUS",
+          "reputation": "C2 server",
+          "confidence": 95
+        }
+      },
+      "hash_intel": {},
+      "iocs": {
+        "ips": [
+          "198.199.80.111"
+        ],
+        "hashes": [],
+        "domains": [],
+        "processes": [],
+        "commands": []
+      }
+    },
+    "analyst_notes": "Malicious IPs detected: 198.199.80.111. Composite IOC score: 40/100.",
+    "recommended_action": "IMMEDIATE: Isolate host, engage IR team, preserve forensic artifacts, notify stakeholders.",
+    "raw_data": {
+      "src_ip": "10.0.1.22",
+      "dst_ip": "198.199.80.111",
+      "dst_port": 4444,
+      "protocol": "TCP",
+      "bytes_out": 128400,
+      "bytes_in": 51200,
+      "alert_name": "Suspicious Outbound Connection on Non-Standard Port",
+      "geo_country": "RU",
+      "duration_seconds": 3600
+    },
+    "processed_at": "2026-06-28T09:13:05.201122+00:00"
+  },
+  {
+    "alert_id": "SIEM-2024-0188",
+    "source": "SIEM",
+    "timestamp": "2024-11-15T04:02:55Z",
+    "host": "FILESERVER-02",
+    "user": "admin",
+    "event_type": "impact",
+    "severity": "CRITICAL",
+    "status": "ESCALATED",
+    "ioc_score": 56,
+    "mitre_techniques": [
+      "T1486 - Data Encrypted for Impact",
+      "T1490 - Inhibit System Recovery"
+    ],
+    "mitre_tactics": [
+      "TA0040 - Impact"
+    ],
+    "enrichments": {
+      "ip_intel": {
+        "45.33.32.156": {
+          "status": "MALICIOUS",
+          "reputation": "Scanner / Shodan",
+          "confidence": 70
+        }
+      },
+      "hash_intel": {},
+      "iocs": {
+        "ips": [
+          "45.33.32.156"
+        ],
+        "hashes": [],
+        "domains": [],
+        "processes": [],
+        "commands": [
+          "vssadmin.*delete.*shadows",
+          "bcdedit.*bootstatuspolicy"
+        ]
+      }
+    },
+    "analyst_notes": "Malicious IPs detected: 45.33.32.156. 2 suspicious command pattern(s) matched. Composite IOC score: 56/100.",
+    "recommended_action": "IMMEDIATE: Isolate host, engage IR team, preserve forensic artifacts, notify stakeholders.",
+    "raw_data": {
+      "command_line": "vssadmin delete shadows /all /quiet && bcdedit /set bootstatuspolicy ignoreallfailures",
+      "process_name": "cmd.exe",
+      "parent_process": "explorer.exe",
+      "alert_name": "Shadow Copy Deletion Detected",
+      "files_encrypted_count": 847,
+      "extension_changes": ".locked",
+      "destination_ip": "45.33.32.156"
+    },
+    "processed_at": "2026-06-28T09:13:05.201315+00:00"
+  },
+  {
+    "alert_id": "EDR-2024-0055",
+    "source": "EDR",
+    "timestamp": "2024-11-15T09:11:02Z",
+    "host": "LAPTOP-14",
+    "user": "bwilliams",
+    "event_type": "defense_evasion",
+    "severity": "CRITICAL",
+    "status": "ESCALATED",
+    "ioc_score": 100,
+    "mitre_techniques": [
+      "T1027 - Obfuscated Files",
+      "T1562 - Impair Defenses"
+    ],
+    "mitre_tactics": [
+      "TA0005 - Defense Evasion"
+    ],
+    "enrichments": {
+      "ip_intel": {
+        "89.248.167.131": {
+          "status": "MALICIOUS",
+          "reputation": "Mass scanner",
+          "confidence": 75
+        }
+      },
+      "hash_intel": {
+        "d41d8cd98f00b204e9800998ecf8427e": {
+          "status": "MALICIOUS",
+          "family": "Generic dropper",
+          "confidence": 85
+        }
+      },
+      "iocs": {
+        "ips": [
+          "89.248.167.131"
+        ],
+        "hashes": [
+          "d41d8cd98f00b204e9800998ecf8427e"
+        ],
+        "domains": [],
+        "processes": [],
+        "commands": [
+          "powershell.*-enc",
+          "powershell.*bypass"
+        ]
+      }
+    },
+    "analyst_notes": "Malicious IPs detected: 89.248.167.131. Known-bad file hash(es): d41d8cd98f00b204e9800998ecf8427e. 2 suspicious command pattern(s) matched. Composite IOC score: 100/100.",
+    "recommended_action": "IMMEDIATE: Isolate host, engage IR team, preserve forensic artifacts, notify stakeholders.",
+    "raw_data": {
+      "process_name": "powershell.exe",
+      "command_line": "powershell -ExecutionPolicy Bypass -enc JABzAD0ATgBlAHcA...",
+      "parent_process": "outlook.exe",
+      "alert_name": "PowerShell Base64 Encoded Command",
+      "file_hash_md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "destination_ip": "89.248.167.131"
+    },
+    "processed_at": "2026-06-28T09:13:05.201453+00:00"
+  },
+  {
+    "alert_id": "SIEM-2024-0201",
+    "source": "SIEM",
+    "timestamp": "2024-11-15T10:30:00Z",
+    "host": "DC-01",
+    "user": "svc_backup",
+    "event_type": "lateral_movement",
+    "severity": "HIGH",
+    "status": "ESCALATED",
+    "ioc_score": 50,
+    "mitre_techniques": [
+      "T1021 - Remote Services",
+      "T1550 - Use Alternate Auth Material"
+    ],
+    "mitre_tactics": [
+      "TA0008 - Lateral Movement"
+    ],
+    "enrichments": {
+      "ip_intel": {
+        "45.33.32.156": {
+          "status": "MALICIOUS",
+          "reputation": "Scanner / Shodan",
+          "confidence": 70
+        }
+      },
+      "hash_intel": {},
+      "iocs": {
+        "ips": [
+          "45.33.32.156"
+        ],
+        "hashes": [],
+        "domains": [],
+        "processes": [
+          "psexec.exe"
+        ],
+        "commands": []
+      }
+    },
+    "analyst_notes": "Malicious IPs detected: 45.33.32.156. Suspicious process(es) observed: psexec.exe. Composite IOC score: 50/100.",
+    "recommended_action": "URGENT: Contain affected asset, investigate scope, escalate to L2/L3 within 30 minutes.",
+    "raw_data": {
+      "alert_name": "Suspicious SMB Lateral Movement",
+      "src_ip": "10.0.1.55",
+      "dst_hosts": [
+        "WORKSTATION-03",
+        "WORKSTATION-07",
+        "FILESERVER-02"
+      ],
+      "logon_type": 3,
+      "auth_package": "NTLM",
+      "process": "psexec.exe",
+      "destination_ip": "45.33.32.156",
+      "event_id": 4624
+    },
+    "processed_at": "2026-06-28T09:13:05.201586+00:00"
+  },
+  {
+    "alert_id": "EDR-2024-0099",
+    "source": "EDR",
+    "timestamp": "2024-11-15T14:22:18Z",
+    "host": "WORKSTATION-11",
+    "user": "mchen",
+    "event_type": "persistence",
+    "severity": "MEDIUM",
+    "status": "TRIAGED",
+    "ioc_score": 18,
+    "mitre_techniques": [
+      "T1547 - Boot/Logon Autostart",
+      "T1053 - Scheduled Task"
+    ],
+    "mitre_tactics": [
+      "TA0003 - Persistence"
+    ],
+    "enrichments": {
+      "ip_intel": {},
+      "hash_intel": {},
+      "iocs": {
+        "ips": [],
+        "hashes": [],
+        "domains": [],
+        "processes": [
+          "wscript.exe"
+        ],
+        "commands": [
+          "schtasks.*\\/create"
+        ]
+      }
+    },
+    "analyst_notes": "Suspicious process(es) observed: wscript.exe. 1 suspicious command pattern(s) matched. Composite IOC score: 18/100.",
+    "recommended_action": "INVESTIGATE: Review full event context, check correlated alerts, escalate if confirmed.",
+    "raw_data": {
+      "alert_name": "Scheduled Task Created for Persistence",
+      "command_line": "schtasks /create /tn WindowsUpdate /tr C:\\Users\\mchen\\AppData\\Roaming\\update.exe /sc onlogon",
+      "process_name": "schtasks.exe",
+      "parent_process": "wscript.exe",
+      "registry_key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "alert_confidence": 78
+    },
+    "processed_at": "2026-06-28T09:13:05.201732+00:00"
+  },
+  {
+    "alert_id": "FW-2024-0070",
+    "source": "Firewall",
+    "timestamp": "2024-11-15T16:05:44Z",
+    "host": "WORKSTATION-22",
+    "user": "agarcia",
+    "event_type": "discovery",
+    "severity": "LOW",
+    "status": "TRIAGED",
+    "ioc_score": 0,
+    "mitre_techniques": [
+      "T1082 - System Info Discovery",
+      "T1083 - File & Dir Discovery"
+    ],
+    "mitre_tactics": [
+      "TA0007 - Discovery"
+    ],
+    "enrichments": {
+      "ip_intel": {},
+      "hash_intel": {},
+      "iocs": {
+        "ips": [],
+        "hashes": [],
+        "domains": [],
+        "processes": [],
+        "commands": []
+      }
+    },
+    "analyst_notes": "Composite IOC score: 0/100.",
+    "recommended_action": "MONITOR: Log and correlate. Investigate if pattern repeats within 24h.",
+    "raw_data": {
+      "alert_name": "Internal Network Scan Detected",
+      "src_ip": "10.0.2.88",
+      "dst_port_range": "1-1024",
+      "scan_type": "SYN",
+      "packets_per_second": 320,
+      "distinct_hosts_scanned": 47,
+      "alert_confidence": 55
+    },
+    "processed_at": "2026-06-28T09:13:05.201837+00:00"
+  }
+]
